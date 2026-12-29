@@ -199,11 +199,26 @@ nav a{border:0;border-radius:99px}nav a:hover{background:#ffffff1f}nav a.on{back
 #contact{border-radius:clamp(32px,4vw,52px) clamp(32px,4vw,52px) 0 0}
 @media(max-width:700px){.hero,[dir=ltr] .hero{background:radial-gradient(90% 420px at 50% 280px,#a30c1b,#3a050c80 55%,transparent)}.hero .w{padding-top:84px}.nums{gap:8px}.nums div{padding:10px 12px;border-radius:18px}header .w{padding-inline:16px 8px}.show{border-radius:28px}.cap{padding:7px 11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-@media(prefers-reduced-transparency:reduce){.g{background:#2a0a10;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.btn.r{background:#c8141f}}
+/* من يطلب شفافية أقل يحصل على زجاج أغمق */
+@media(prefers-reduced-transparency:reduce){.g:not(.btn):not(.pl){background-color:#1c060ab3}}
+.glow img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:.3}
+.do li,.facts div,.time,.pages a,.nums div,.ask{background:linear-gradient(140deg,#ffffff33,#ffffff12 38%,#ffffff0a 62%,#ffffff29),#1a050966;box-shadow:inset 0 1.5px 1px #ffffffa6,inset 1.5px 0 1px #ffffff4d,inset 0 -1px 1px #ffffff40,inset 0 0 28px #ffffff1a,0 18px 44px #0008;-webkit-backdrop-filter:blur(7px) saturate(180%) brightness(1.25);backdrop-filter:blur(7px) saturate(180%) brightness(1.25)}
+.txt::before{content:"";position:absolute;z-index:-1;inset:-10% -22%;background:radial-gradient(closest-side,#080304d9,#080304a6 55%,#08030400)}
+section{border-top:0}h2,.lead,.row h3{text-shadow:0 1px 14px #080304cc}.lead{color:#e3d4d5}
+.do li p,.facts p,.time span,.time time,.pages small,.nums span{color:#efe2e3}
+/* التواصل: الصورة تذوب من كل الجهات ولوح زجاج فوقها */
+#contact,[dir=ltr] #contact{padding-block:20px clamp(28px,5vw,64px);border-radius:0;background:none;position:relative}
+#contact::before{content:"";position:absolute;z-index:-1;inset:-140px 0 0;background:radial-gradient(62% 50% at 60% 50%,#b5101fcc,#b5101f80 45%,#b5101f00)}
+[dir=ltr] #contact::before{transform:scaleX(-1)}
+#contact .w{display:block;position:relative;min-height:580px}
+#contact .me{position:absolute;inset-inline-start:max(1vw,0px);top:0;width:auto;height:580px;max-width:none;object-fit:contain;-webkit-mask:linear-gradient(#000 55%,transparent 97%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 55%,transparent 97%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+#contact .ask{position:absolute;inset-inline-end:max(4vw,16px);bottom:36px;width:min(760px,64%);padding:clamp(24px,3.4vw,46px);border-radius:clamp(30px,3.6vw,46px)}
+#contact .t{padding:0}#contact ul{grid-template-columns:1fr 1fr;padding:24px 0 0}
+@media(max-width:800px){#contact .w{min-height:0}#contact .me,[dir=ltr] #contact .me{position:static;display:block;width:min(100%,360px);height:auto;margin:0 auto}#contact .ask{position:relative;inset:auto;width:auto;margin-top:-120px;text-align:center}#contact .lead{margin-inline:auto}#contact ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="glow" aria-hidden="true"><img src="img/wall.webp" alt=""><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lenses"></defs></svg>
 <header><div class="w">
  <a class="brand" href="#top" data-en="Ammar Yassir">عمار ياسر</a>
@@ -272,8 +287,8 @@ nav a{border:0;border-radius:99px}nav a:hover{background:#ffffff1f}nav a.on{back
 
 <section id="contact"><div class="w">
  <img class="me" src="img/ammar-suit.webp" alt="" loading="lazy">
- <div class="t"><h2 data-en="Have a brand that needs content and ads?">عندك براند يحتاج محتوى وإعلانات؟</h2><p class="lead" data-en="Tell me about your project and what you want to reach. I am based in Erbil, Iraq.">اكتب لي عن مشروعك وما تريد أن تصل إليه. موقعي أربيل، العراق.</p></div>
- <ul><li><a class="btn r" href="https://wa.me/9647742937708" data-en="Message me on WhatsApp">راسلني على واتساب</a></li><li><a class="btn o" href="tel:+9647742937708"><bdi dir="ltr">+964 774 293 7708</bdi></a></li></ul>
+ <div class="ask"><div class="t"><h2 data-en="Have a brand that needs content and ads?">عندك براند يحتاج محتوى وإعلانات؟</h2><p class="lead" data-en="Tell me about your project and what you want to reach. I am based in Erbil, Iraq.">اكتب لي عن مشروعك وما تريد أن تصل إليه. موقعي أربيل، العراق.</p></div>
+ <ul><li><a class="btn r" href="https://wa.me/9647742937708" data-en="Message me on WhatsApp">راسلني على واتساب</a></li><li><a class="btn o" href="tel:+9647742937708"><bdi dir="ltr">+964 774 293 7708</bdi></a></li></ul></div>
 </div></section>
 </main>
 <script>
@@ -399,7 +414,7 @@ document.querySelectorAll(".arr").forEach(a=>{
  const s=$(a.dataset.for),go=d=>s.scrollBy({left:(en?d:-d)*s.clientWidth*.7,behavior:"smooth"});
  a.children[0].onclick=()=>go(-1);a.children[1].onclick=()=>go(1)});
 
-const glass=()=>document.querySelectorAll("header .w,#lang,.btn,.nums div,.do li,.mods,.arr button,.cap,.pages a,.time,.facts div,.pl").forEach(e=>e.classList.add("g"));
+const glass=()=>document.querySelectorAll("header .w,#lang,.btn,.nums div,.do li,.mods,.arr button,.cap,.pages a,.time,.facts div,.pl,.ask").forEach(e=>e.classList.add("g"));
 
 // تبديل اللغة: العربي من الصفحة نفسها والإنكليزي من data-en. رابط ينتهي بـ #en يفتح الإنكليزي
 const T=[...document.querySelectorAll("[data-en]")].map(el=>[el,el.innerHTML,el.dataset.en]);
@@ -440,7 +455,7 @@ if(window.chrome){
   for(const[a,v]of Object.entries({filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB",x:0,y:0,width:w,height:h}))f.setAttribute(a,v);
   f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${edge*2.4}" xChannelSelector="R" yChannelSelector="G"/>`;
   el.style.backdropFilter=`blur(${i?3:5}px) url(#lens${i}) saturate(160%)`};
- const els=[...document.querySelectorAll("header .w,.nums div,.btn.o,.mods")];
+ const els=[...document.querySelectorAll("header .w,.nums div,.btn.o,.mods,.do li,.facts div,.time,.ask")];
  const ro=new ResizeObserver(es=>es.forEach(e=>bend(e.target,els.indexOf(e.target))));
  els.forEach(e=>ro.observe(e));
 }
