@@ -160,9 +160,51 @@ h1{font-size:clamp(54px,8vw,112px);line-height:1.3;padding-bottom:.38em;margin-b
 }
 @media(max-width:460px){.pages{grid-template-columns:minmax(0,1fr)}header .btn{padding-inline:14px}header .w{gap:10px}.brand{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* الزجاج السائل */
+.glow{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+.glow i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;animation:drift 28s ease-in-out infinite alternate}
+.glow i:nth-child(1){right:-45vmax;top:-20vmax;background:radial-gradient(closest-side,#d10f22a0,#d10f2200)}
+.glow i:nth-child(2){left:-45vmax;top:25vh;background:radial-gradient(closest-side,#8a0a1ab0,#8a0a1a00);animation-duration:36s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+html{background:var(--bg)}body,.at{background:none}
+header .w,#lang,.btn,.nums div,.do li,.mods,.arr button,.cap,.pages a,.time,.facts div,.pl{border:0;background:linear-gradient(140deg,#ffffff2b,#ffffff0d 38%,#ffffff08 62%,#ffffff1f);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 1px #ffffff80,inset 1px 0 1px #ffffff38,inset 0 -1px 1px #ffffff30,inset 0 0 24px #ffffff12,0 16px 40px #0006}
+.g{position:relative}.cap.g,.pl.g{position:absolute}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),#ffffff3d,transparent 70%)}
+.g:hover::before{opacity:1}
+header{top:12px;padding-inline:max(4vw,16px);background:none;border:0;margin-bottom:-70px}
+header .w{max-width:1160px;min-height:62px;padding-inline:24px 9px;border-radius:99px;background:linear-gradient(140deg,#4a1019b3,#14060899)}
+nav a{border:0;border-radius:99px}nav a:hover{background:#ffffff1f}nav a.on{background:#ffffff33}
+#lang,.btn{border-radius:99px}
+.btn.r{background:linear-gradient(#ee2b38e6,#b30c18e6);box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -6px 14px #7a051299,0 10px 30px #ff243659}
+.btn.r:hover{background:linear-gradient(#ff4450f2,#c8101df2)}.btn.o:hover{background:#ffffff3d}
+.hero{background:radial-gradient(60% 90% at 24% 45%,#a30c1b,#3a050c80 48%,transparent 78%)}
+[dir=ltr] .hero{background:radial-gradient(60% 90% at 76% 45%,#a30c1b,#3a050c80 48%,transparent 78%)}
+.hero .w{padding-top:70px;min-height:min(710px,100svh)}
+.nums{gap:10px}.nums div{padding:12px 20px;border-radius:22px}
+.scr{border-radius:20px;border-color:#ffffff59}
+.do li,.facts div{border-radius:28px}.facts{gap:12px;margin-top:12px}.facts div{padding:22px}
+.show{position:relative;overflow:hidden;border-radius:36px;border-color:#ffffff40}
+#blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);max-width:none;object-fit:cover;filter:blur(26px) saturate(1.2) brightness(.6)}
+.show::before{content:"";position:absolute;inset:0;background:#5a07128c}
+.big{border-radius:26px;box-shadow:0 20px 50px #0009}
+.mods{padding:10px;border-radius:28px;position:relative;background:linear-gradient(140deg,#2a060cb3,#12040699)}.mods button{border:0;border-radius:20px;color:#eadcdd}
+.mods button[aria-pressed=true],[dir=ltr] .mods button[aria-pressed=true]{background:linear-gradient(#e42a37d9,#a80c18d9);box-shadow:inset 0 1px 1px #ffffff99}
+.arr button{border-radius:50%}.arr button:hover{background:#ffffff40}
+.v{border-radius:24px;border:0;isolation:isolate}.v::after{display:none}
+.cap{inset:auto 9px 9px;padding:9px 14px;border-radius:18px;background:linear-gradient(140deg,#2a0a10b3,#0d0406c7)}
+.pl{background:linear-gradient(140deg,#ff4a57cc,#b30c18b3)}
+.pages a{border-radius:26px}.pages img{border-radius:18px}
+.time{padding:10px clamp(16px,2.6vw,34px);border-radius:32px}.time li:last-child{border:0}.bar,.bar i{border-radius:99px}
+#contact{border-radius:clamp(32px,4vw,52px) clamp(32px,4vw,52px) 0 0}
+@media(max-width:700px){.hero,[dir=ltr] .hero{background:radial-gradient(90% 420px at 50% 280px,#a30c1b,#3a050c80 55%,transparent)}.hero .w{padding-top:84px}.nums{gap:8px}.nums div{padding:10px 12px;border-radius:18px}header .w{padding-inline:16px 8px}.show{border-radius:28px}.cap{padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-transparency:reduce){.g{background:#2a0a10;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.btn.r{background:#c8141f}}
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lenses"></defs></svg>
 <header><div class="w">
  <a class="brand" href="#top" data-en="Ammar Yassir">عمار ياسر</a>
  <nav aria-label="أقسام الصفحة">
@@ -201,7 +243,7 @@ h1{font-size:clamp(54px,8vw,112px);line-height:1.3;padding-bottom:.38em;margin-b
 <section id="ai"><div class="w">
  <h2 data-en="My AI work">أعمالي بالذكاء الاصطناعي</h2>
  <p class="lead" data-en="Product ads and short stories with scenes made using AI tools. Pick an ad, then press play to watch it on Instagram.">إعلانات منتجات وقصص قصيرة صنعت مشاهدها بأدوات الذكاء الاصطناعي. اختر إعلاناً، ثم اضغط تشغيل لتشاهده على إنستغرام.</p>
- <div class="show"><a class="big" id="big" target="_blank" rel="noopener"><img alt=""><span class="pl"><svg viewBox="0 0 20 20"><path d="M4 2v16l14-8z"/></svg></span></a><div class="mods" id="mods"></div></div>
+ <div class="show"><img id="blur" alt="" aria-hidden="true"><a class="big" id="big" target="_blank" rel="noopener"><img alt=""><span class="pl"><svg viewBox="0 0 20 20"><path d="M4 2v16l14-8z"/></svg></span></a><div class="mods" id="mods"></div></div>
  <div class="row"><h3 data-en="A Christmas story for the Boon In Box app">قصة كرسمس لتطبيق بون إن بوكس</h3><div class="arr" data-for="aipets"></div></div>
 </div><div class="reel" id="aipets" tabindex="0" role="region"></div></section>
 
@@ -342,7 +384,7 @@ const tri=`<span class="pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d=
 // بطاقة فيديو: الغلاف من img/<الرمز>.jpg، أو كلمة إذا ما عنده غلاف
 const card=([k,t,o,w,b])=>`<a class="v${b?" big2":""}" target="_blank" rel="noopener" href="${url(k)}">${w?`<span class="ph"><bdi>${w}</bdi></span>`:`<img src="img/${k}.jpg" alt="" loading="lazy">`}${tri}<span class="cap"><b>${tr(t)}</b><small>${en&&o==="يوتيوب"?"YouTube":tr(o)}</small></span></a>`;
 
-const pick=i=>{cur=i;const [k,t]=aiads[i];$("big").href=url(k);$("big").ariaLabel=tr(t).replace(/<[^>]+>/g,"");$("big").firstElementChild.src=`img/${k}.jpg`;[...$("mods").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
+const pick=i=>{cur=i;const [k,t]=aiads[i];$("big").href=url(k);$("big").ariaLabel=tr(t).replace(/<[^>]+>/g,"");$("big").firstElementChild.src=$("blur").src=`img/${k}.jpg`;[...$("mods").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i))};
 $("mods").onclick=e=>{const b=e.target.closest("button");if(b)pick([...$("mods").children].indexOf(b))};
 
 const A=2013,B=2027,pc=y=>(y-A)/(B-A)*100;
@@ -357,12 +399,14 @@ document.querySelectorAll(".arr").forEach(a=>{
  const s=$(a.dataset.for),go=d=>s.scrollBy({left:(en?d:-d)*s.clientWidth*.7,behavior:"smooth"});
  a.children[0].onclick=()=>go(-1);a.children[1].onclick=()=>go(1)});
 
+const glass=()=>document.querySelectorAll("header .w,#lang,.btn,.nums div,.do li,.mods,.arr button,.cap,.pages a,.time,.facts div,.pl").forEach(e=>e.classList.add("g"));
+
 // تبديل اللغة: العربي من الصفحة نفسها والإنكليزي من data-en. رابط ينتهي بـ #en يفتح الإنكليزي
 const T=[...document.querySelectorAll("[data-en]")].map(el=>[el,el.innerHTML,el.dataset.en]);
 const setLang=v=>{
  const at=[...document.querySelectorAll("section")].filter(s=>s.getBoundingClientRect().top<innerHeight/2).pop(),y=at?.getBoundingClientRect().top;
  en=v;root.lang=en?"en":"ar";root.dir=en?"ltr":"rtl";document.title=en?"Ammar Yassir Sabri":"عمار ياسر صبري";
- T.forEach(([el,a,e])=>el.innerHTML=en?e:a);draw();
+ T.forEach(([el,a,e])=>el.innerHTML=en?e:a);draw();glass();
  document.querySelectorAll(".arr").forEach(a=>{const s=$(a.dataset.for);s.scrollLeft=0;s.ariaLabel=a.previousElementSibling.textContent;a.children[0].ariaLabel=en?"Previous":"السابق";a.children[1].ariaLabel=en?"Next":"التالي"});
  document.querySelector("nav").ariaLabel=en?"Page sections":"أقسام الصفحة";document.querySelector(".pic .me").alt=document.title;
  const b=$("lang");b.textContent=en?"عربي":"EN";b.lang=en?"ar":"en";b.ariaLabel=en?"التبديل إلى العربية":"Switch to English";
@@ -375,6 +419,31 @@ addEventListener("hashchange",()=>{if(/^#(en|ar)$/.test(location.hash))setLang(l
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{const l=links.find(a=>a.hash==="#"+e.target.id);if(l)l.classList.toggle("on",e.isIntersecting)}),{rootMargin:"-45% 0px -54% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>spy.observe(s));
+
+// لمعة تتبع المؤشر على الزجاج
+addEventListener("pointermove",e=>{const g=e.target.closest?.(".g");if(g){const r=g.getBoundingClientRect();g.style.setProperty("--mx",e.clientX-r.left+"px");g.style.setProperty("--my",e.clientY-r.top+"px")}},{passive:true});
+
+// انكسار الضوء عند حواف الزجاج. يعمل في Chrome وEdge، وغيرها يعرض الزجاج الضبابي العادي
+if(window.chrome){
+ const NS="http://www.w3.org/2000/svg";
+ const bend=(el,i)=>{
+  const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h||el.dataset.s===w+"x"+h)return;el.dataset.s=w+"x"+h;
+  const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2),edge=Math.min(46,h/2.2);
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h),d=im.data;
+  for(let Y=0,p=0;Y<h;Y++)for(let X=0;X<w;X++,p+=4){
+   const px=X-w/2+.5,py=Y-h/2+.5,qx=Math.abs(px)-w/2+r,qy=Math.abs(py)-h/2+r,mx=Math.max(qx,0),my=Math.max(qy,0),l=Math.hypot(mx,my);
+   const dist=r-l-Math.min(Math.max(qx,qy),0),k=Math.max(0,1-dist/edge),f=k*k;
+   let nx=0,ny=0;if(l>0){nx=mx/l;ny=my/l}else if(qx>qy)nx=1;else ny=1;
+   d[p]=128-nx*Math.sign(px)*f*127;d[p+1]=128-ny*Math.sign(py)*f*127;d[p+2]=128;d[p+3]=255}
+  x.putImageData(im,0,0);
+  let f=$("lens"+i);if(!f){f=document.createElementNS(NS,"filter");f.id="lens"+i;$("lenses").append(f)}
+  for(const[a,v]of Object.entries({filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB",x:0,y:0,width:w,height:h}))f.setAttribute(a,v);
+  f.innerHTML=`<feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${edge*2.4}" xChannelSelector="R" yChannelSelector="G"/>`;
+  el.style.backdropFilter=`blur(${i?3:5}px) url(#lens${i}) saturate(160%)`};
+ const els=[...document.querySelectorAll("header .w,.nums div,.btn.o,.mods")];
+ const ro=new ResizeObserver(es=>es.forEach(e=>bend(e.target,els.indexOf(e.target))));
+ els.forEach(e=>ro.observe(e));
+}
 }
 </script>
 </body>
