@@ -275,6 +275,26 @@ header .w{background:linear-gradient(140deg,#21404bb3,#08161d99)}
  .stage .btn.o{background-color:#1c2a2ecc}.nums div{background-color:#0b1a20e6}.pages a{background-color:#0d2028d9}.cap{background:linear-gradient(140deg,#152b32eb,#071015f2)}
  .glow i{animation:none}.g::before{display:none}
 }
+/* مشهد الموبايل: ثلاث صور فقط، والمتصفح يربط الحركة بالتمرير بلا جافاسكربت (سفاري 26 وما بعده) */
+@media(max-width:700px){
+ .sun,.far{display:none}
+ .away header .w{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(140deg,#2b4852eb,#0c1b22eb)}
+ .stage .btn,.nums div{box-shadow:inset 0 1px 1px #ffffff80,inset 0 -1px 1px #ffffff30}
+}
+@supports(animation-timeline:view()){@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ .hero{view-timeline:--hero block}#services{view-timeline:--cave block}
+ .sky,.mid,.near,.stage .txt,.stage .me,.gnd{animation:linear both;animation-timeline:--hero;animation-range:contain 0% contain 100%}
+ .sky{animation-name:a-sky}.mid{animation-name:a-mid}.near{animation-name:a-near}.stage .txt{animation-name:a-txt;opacity:1}.stage .me{animation-name:a-me}.gnd{animation-name:a-gnd}
+ .cave img,.drip.b{animation:a-rock linear both;animation-timeline:--cave;animation-range:cover}.drip.b{animation-name:a-drip}
+}}
+@keyframes a-sky{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-3svh,0)}}
+@keyframes a-mid{from{transform:translate3d(0,9svh,0)}to{transform:translate3d(0,-4svh,0)}}
+@keyframes a-near{from{transform:translate3d(0,34svh,0)}to{transform:translate3d(0,-8svh,0)}}
+@keyframes a-me{from{transform:translate3d(-50%,44%,0)}to{transform:translate3d(-50%,2%,0)}}
+@keyframes a-gnd{from{transform:translate3d(0,105%,0)}89%,to{transform:translate3d(0,0,0)}}
+@keyframes a-txt{from{transform:translate3d(0,0,0);opacity:1}55%{transform:translate3d(0,-18.7svh,0);opacity:1}92%{transform:translate3d(0,-31.3svh,0);opacity:0;visibility:visible}93%,to{transform:translate3d(0,-31.6svh,0);opacity:0;visibility:hidden}}
+@keyframes a-rock{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-16vh,0)}}
+@keyframes a-drip{from{transform:translate3d(0,0,0) scaleX(-1)}to{transform:translate3d(0,-7vh,0) scaleX(-1)}}
 </style>
 </head>
 <body>
@@ -291,7 +311,7 @@ header .w{background:linear-gradient(140deg,#21404bb3,#08161d99)}
 
 <main id="top">
 <div class="hero"><div class="stage" id="stage">
- <picture><source media="(max-width:700px)" srcset="img/m-sky.webp?v=7"><img class="ly sky" src="img/p-sky.webp?v=6" alt=""></picture><i class="sun"></i><picture><source media="(max-width:700px)" srcset="img/m-far.webp?v=7"><img class="ly far" src="img/p-far.webp?v=6" alt=""></picture><picture><source media="(max-width:700px)" srcset="img/m-mid.webp?v=7"><img class="ly mid" src="img/p-mid.webp?v=6" alt=""></picture>
+ <picture><source media="(max-width:700px)" srcset="img/m-bg.webp?v=8"><img class="ly sky" src="img/p-sky.webp?v=6" alt=""></picture><i class="sun"></i><picture><source media="(max-width:700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="ly far" src="img/p-far.webp?v=6" alt=""></picture><picture><source media="(max-width:700px)" srcset="img/m-mid.webp?v=7"><img class="ly mid" src="img/p-mid.webp?v=6" alt=""></picture>
  <div class="txt">
   <h1 data-en="Ammar Yassir Sabri">عمار ياسر صبري</h1>
   <p class="roles" data-en="Social media manager, <b>AI content</b> creator and media buyer">مدير سوشيال ميديا، صانع محتوى <b>بالذكاء الاصطناعي</b>، وميديا باير</p>
@@ -303,7 +323,7 @@ header .w{background:linear-gradient(140deg,#21404bb3,#08161d99)}
 </div></div>
 
 
-<section id="services"><div class="cave" aria-hidden="true"><i></i><picture><source media="(max-width:700px)" srcset="img/m-near.webp?v=7"><img src="img/p-near.webp?v=6" alt="" loading="lazy"></picture></div><svg class="drip b" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V60L1600 48L1595 57L1593 74L1591 56L1586 58L1569 54L1544 56L1538 67L1536 88L1533 66L1529 64L1502 62L1489 69L1465 69L1454 66L1434 75L1424 69L1403 76L1382 72L1362 70L1356 119L1353 211L1350 112L1344 75L1341 103L1339 156L1338 99L1334 79L1329 100L1326 138L1323 97L1318 72L1310 115L1307 196L1303 109L1296 77L1289 83L1285 94L1282 82L1275 74L1266 90L1263 121L1258 88L1250 67L1231 75L1204 63L1193 126L1189 243L1184 117L1174 69L1157 61L1148 84L1144 126L1139 80L1131 65L1125 69L1122 77L1119 68L1114 61L1109 75L1107 102L1105 73L1101 55L1091 61L1086 72L1081 60L1071 54L1067 59L1065 69L1063 59L1059 56L1054 84L1052 135L1049 80L1045 54L1027 46L1022 67L1020 107L1018 64L1013 48L985 39L982 50L981 71L979 49L976 37L966 97L962 207L957 88L948 37L919 38L896 29L889 84L886 185L883 76L877 30L848 32L822 32L802 34L788 35L777 26L754 36L742 28L732 34L711 28L697 38L694 87L693 177L691 80L688 35L661 39L656 95L654 199L652 87L648 39L641 44L638 53L635 43L629 44L609 41L597 39L577 42L551 53L545 65L543 87L540 63L534 48L524 82L519 145L514 77L505 55L485 54L460 59L447 66L440 120L438 222L434 113L429 65L424 93L423 147L420 89L417 61L408 90L405 144L400 86L393 68L384 81L381 104L376 79L369 73L352 73L330 77L314 71L286 75L261 77L257 114L255 183L253 108L249 70L238 78L234 109L232 166L229 104L225 69L218 130L214 242L210 121L203 71L195 75L192 84L188 75L181 75L152 74L143 105L139 164L134 101L126 71L105 61L75 64L52 57L26 56L8 51L-0 67L-4 98L-8 65L0 60Z"/></svg><svg class="drip" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V60L1600 56L1590 70L1585 96L1580 68L1570 55L1565 62L1563 75L1560 61L1555 59L1547 101L1543 180L1539 95L1532 57L1519 67L1490 61L1484 69L1482 84L1479 68L1474 70L1464 78L1460 94L1455 77L1446 66L1417 72L1394 73L1389 78L1387 86L1384 77L1380 69L1374 114L1372 198L1369 108L1364 76L1336 79L1313 74L1289 74L1265 76L1253 68L1242 70L1228 68L1219 83L1215 110L1210 81L1201 63L1174 61L1161 61L1135 63L1128 97L1126 161L1122 92L1116 62L1092 59L1075 49L1054 48L1026 48L1016 71L1012 116L1007 68L998 45L988 83L984 155L980 78L971 43L955 42L927 37L903 32L893 60L889 113L883 56L874 33L866 40L863 54L860 39L853 35L828 35L816 25L797 31L789 60L786 114L782 56L775 27L768 65L765 136L762 60L755 29L746 51L742 93L738 48L729 37L712 31L685 37L659 32L646 36L618 43L600 45L595 63L592 97L590 60L584 43L570 50L566 95L564 177L562 88L558 46L547 54L524 52L513 51L502 87L498 153L493 82L483 56L454 66L446 102L442 168L438 97L431 60L407 64L402 75L400 96L398 74L394 69L383 114L379 197L374 108L364 75L351 76L343 115L339 188L335 110L327 76L319 83L316 97L312 82L304 74L285 76L269 69L260 77L256 92L252 76L244 71L223 72L206 70L196 114L192 196L187 107L178 68L168 75L144 67L134 64L128 80L125 110L122 78L117 62L110 94L107 154L104 90L98 60L92 81L89 118L86 78L80 67L61 61L48 60L41 76L38 104L34 73L27 51L23 61L21 79L19 59L15 55L10 67L7 89L4 65L0 60Z"/></svg><div class="w do">
+<section id="services"><div class="cave" aria-hidden="true"><i></i><picture><source media="(max-width:700px)" srcset="img/m-near.webp?v=7"><img src="img/p-near.webp?v=6" alt="" decoding="async"></picture></div><svg class="drip b" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V60L1600 48L1595 57L1593 74L1591 56L1586 58L1569 54L1544 56L1538 67L1536 88L1533 66L1529 64L1502 62L1489 69L1465 69L1454 66L1434 75L1424 69L1403 76L1382 72L1362 70L1356 119L1353 211L1350 112L1344 75L1341 103L1339 156L1338 99L1334 79L1329 100L1326 138L1323 97L1318 72L1310 115L1307 196L1303 109L1296 77L1289 83L1285 94L1282 82L1275 74L1266 90L1263 121L1258 88L1250 67L1231 75L1204 63L1193 126L1189 243L1184 117L1174 69L1157 61L1148 84L1144 126L1139 80L1131 65L1125 69L1122 77L1119 68L1114 61L1109 75L1107 102L1105 73L1101 55L1091 61L1086 72L1081 60L1071 54L1067 59L1065 69L1063 59L1059 56L1054 84L1052 135L1049 80L1045 54L1027 46L1022 67L1020 107L1018 64L1013 48L985 39L982 50L981 71L979 49L976 37L966 97L962 207L957 88L948 37L919 38L896 29L889 84L886 185L883 76L877 30L848 32L822 32L802 34L788 35L777 26L754 36L742 28L732 34L711 28L697 38L694 87L693 177L691 80L688 35L661 39L656 95L654 199L652 87L648 39L641 44L638 53L635 43L629 44L609 41L597 39L577 42L551 53L545 65L543 87L540 63L534 48L524 82L519 145L514 77L505 55L485 54L460 59L447 66L440 120L438 222L434 113L429 65L424 93L423 147L420 89L417 61L408 90L405 144L400 86L393 68L384 81L381 104L376 79L369 73L352 73L330 77L314 71L286 75L261 77L257 114L255 183L253 108L249 70L238 78L234 109L232 166L229 104L225 69L218 130L214 242L210 121L203 71L195 75L192 84L188 75L181 75L152 74L143 105L139 164L134 101L126 71L105 61L75 64L52 57L26 56L8 51L-0 67L-4 98L-8 65L0 60Z"/></svg><svg class="drip" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1600V60L1600 56L1590 70L1585 96L1580 68L1570 55L1565 62L1563 75L1560 61L1555 59L1547 101L1543 180L1539 95L1532 57L1519 67L1490 61L1484 69L1482 84L1479 68L1474 70L1464 78L1460 94L1455 77L1446 66L1417 72L1394 73L1389 78L1387 86L1384 77L1380 69L1374 114L1372 198L1369 108L1364 76L1336 79L1313 74L1289 74L1265 76L1253 68L1242 70L1228 68L1219 83L1215 110L1210 81L1201 63L1174 61L1161 61L1135 63L1128 97L1126 161L1122 92L1116 62L1092 59L1075 49L1054 48L1026 48L1016 71L1012 116L1007 68L998 45L988 83L984 155L980 78L971 43L955 42L927 37L903 32L893 60L889 113L883 56L874 33L866 40L863 54L860 39L853 35L828 35L816 25L797 31L789 60L786 114L782 56L775 27L768 65L765 136L762 60L755 29L746 51L742 93L738 48L729 37L712 31L685 37L659 32L646 36L618 43L600 45L595 63L592 97L590 60L584 43L570 50L566 95L564 177L562 88L558 46L547 54L524 52L513 51L502 87L498 153L493 82L483 56L454 66L446 102L442 168L438 97L431 60L407 64L402 75L400 96L398 74L394 69L383 114L379 197L374 108L364 75L351 76L343 115L339 188L335 110L327 76L319 83L316 97L312 82L304 74L285 76L269 69L260 77L256 92L252 76L244 71L223 72L206 70L196 114L192 196L187 107L178 68L168 75L144 67L134 64L128 80L125 110L122 78L117 62L110 94L107 154L104 90L98 60L92 81L89 118L86 78L80 67L61 61L48 60L41 76L38 104L34 73L27 51L23 61L21 79L19 59L15 55L10 67L7 89L4 65L0 60Z"/></svg><div class="w do">
  <h2 data-en="Three roles in one person">ثلاثة أدوار في شخص واحد</h2>
  <ul>
   <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="3"/><path d="M8 9H5v22h3M32 9h3v22h-3M18 15v8l7-4z"/></svg><h3 data-en="Social media management">إدارة السوشيال ميديا</h3><p data-en="Leading the department, planning content and the posting schedule, and guarding the visual identity so the page keeps one voice and one look.">قيادة القسم، خطة المحتوى وجدول النشر، ومتابعة الهوية البصرية حتى تبقى الصفحة بصوت وشكل واحد.</p></li>
@@ -495,22 +515,29 @@ const stage=$("stage"),hero=stage.parentNode,cave=$("services"),calm=matchMedia(
 // كل طبقة: [العنصر، البداية، المسافة (نسبة من ارتفاع المشهد)، حركة المؤشر بالبكسل]
 const lay=[[".sky",0,-.03,4],[".sun",0,.07,7],[".far",.06,-.05,10],[".mid",.09,-.13,18],[".near",.34,-.42,34]].map(([s,...v])=>[q(".stage "+s),...v]);
 const txt=q(".stage .txt"),me=q(".stage .me"),gnd=q(".gnd"),rock=q(".cave img"),drip=q(".drip.b");
+// على الموبايل المتصفح يحرّك المشهد بنفسه، والسكربت يبقى للكمبيوتر وللأجهزة القديمة
+const phone=matchMedia("(max-width:700px)"),css=CSS.supports("animation-timeline:view()"),auto=()=>css&&phone.matches;
 let tick=0,H=1,span=1,cTop=0,cH=1,vh=1,mH=1,gH=1,mx=0,lastP=-1,lastX=0,lastC=-1,away;
 const clamp=v=>Math.min(1,Math.max(0,v)),y3=(e,y,x=0)=>e.style.transform=`translate3d(${x}px,${y.toFixed(1)}px,0)`;
 const move=()=>{tick=0;if(calm.matches)return;
  const sy=scrollY,p=clamp(sy/span),c=clamp((sy+vh-cTop)/(vh+cH)),out=sy+vh<cTop+cH;
  if(out!==away)document.documentElement.classList.toggle("away",away=out);
+ if(auto())return;
  if(p!==lastP||mx!==lastX){lastP=p;lastX=mx;
   for(const[e,a,b,k]of lay)y3(e,(a+b*p)*H,-mx*k);
   y3(txt,-.34*p*H);txt.style.opacity=clamp(2.5-2.7*p);txt.style.visibility=p>.93?"hidden":"";
   me.style.transform=`translate3d(-50%,${((.44-.42*p)*mH).toFixed(1)}px,0)`;y3(gnd,Math.max(0,1-1.12*p)*1.05*gH)}
  if(c!==lastC&&c>0&&c<1){lastC=c;y3(rock,-.16*c*vh);drip.style.transform=`translate3d(0,${(-.07*c*vh).toFixed(1)}px,0) scaleX(-1)`}};
 const ask=()=>{tick||=requestAnimationFrame(move)};
-const measure=()=>{H=stage.offsetHeight;span=Math.max(1,hero.offsetHeight-H);cTop=cave.offsetTop;cH=cave.offsetHeight;vh=innerHeight;mH=me.offsetHeight;gH=gnd.offsetHeight;lastP=lastC=-1;ask()};
+const measure=()=>{H=stage.offsetHeight;span=Math.max(1,hero.offsetHeight-H);cTop=cave.offsetTop;cH=cave.offsetHeight;vh=innerHeight;mH=me.offsetHeight;gH=gnd.offsetHeight;if(auto())for(const e of [...lay.map(l=>l[0]),txt,me,gnd,rock,drip])e.style.transform=e.style.opacity=e.style.visibility="";lastP=lastC=-1;ask()};
 // شريط سفاري يغيّر الارتفاع أثناء التمرير، فنراقب مقاس المشهد نفسه لا النافذة
 const mro=new ResizeObserver(measure);[stage,cave,me,gnd].forEach(e=>mro.observe(e));
 addEventListener("scroll",ask,{passive:true});measure();move();
 if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{if(scrollY<span+H){mx=+(e.clientX/innerWidth*2-1).toFixed(3);ask()}},{passive:true});
+
+// رابط ينتهي بـ #test يعرض سرعة الحركة على الجهاز
+if(location.hash==="#test"){const o=document.createElement("div");o.style.cssText="position:fixed;z-index:99;left:8px;bottom:8px;padding:8px 12px;border-radius:12px;background:#000d;color:#7dffb0;font:600 14px/1.5 monospace;direction:ltr;pointer-events:none";document.body.append(o);
+ let l=performance.now(),t=l,n=0,w=0;const f=x=>{n++;w=Math.max(w,x-l);l=x;if(x-t>500){o.textContent=`${Math.round(n*1e3/(x-t))} fps | max ${Math.round(w)}ms | ${auto()?"css":"js"} | ${innerWidth}x${innerHeight}@${devicePixelRatio} | v8`;t=x;n=w=0}requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 const links=[...document.querySelectorAll("nav a")];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{const l=links.find(a=>a.hash==="#"+e.target.id);if(l)l.classList.toggle("on",e.isIntersecting)}),{rootMargin:"-45% 0px -54% 0px"});
